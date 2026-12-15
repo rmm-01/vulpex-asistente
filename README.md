@@ -6,10 +6,6 @@ Proyecto de portafolio: código y datos ficticios, creado desde cero con una mar
 
 ![Recorrido por el asistente: ventas, propuesta de reposición y aprobación](docs/demo.gif)
 
-_Recorrido real de la demo local: consulta de ventas con streaming, propuesta de reposición y aprobación._
-
-![Captura del chat en modo expandido](docs/captura-chat.png)
-
 ![Arquitectura](docs/arquitectura.svg)
 
 ## Qué incluye
