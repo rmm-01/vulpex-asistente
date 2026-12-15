@@ -165,6 +165,10 @@ body[data-modo="compacto"] .cabecera { padding-left: 12px; }
 .formulario:focus-within { border-color: rgba(91, 140, 255, .7); }
 .formulario textarea { flex: 1; min-height: 22px; max-height: 130px; padding: 5px 0; border: 0; outline: 0; resize: none; background: transparent; line-height: 1.45; }
 .formulario textarea::placeholder { color: #7284aa; }
+.btn-voz { flex-shrink: 0; height: 34px; padding: 0 8px; border: 1px solid var(--borde); border-radius: 10px; background: transparent; color: var(--suave); font-size: 10px; font-weight: 600; cursor: pointer; }
+.btn-voz:hover { border-color: rgba(91, 140, 255, .55); color: var(--texto); }
+.btn-voz.activo { border-color: var(--acento); color: var(--acento); background: rgba(91, 140, 255, .12); }
+.btn-voz:disabled { opacity: .4; cursor: default; }
 .btn-enviar { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 10px; background: linear-gradient(135deg, var(--acento), var(--acento-2)); color: white; }
 .btn-enviar:disabled { opacity: .45; cursor: default; }
 .btn-enviar svg { width: 18px; height: 18px; margin-left: -1px; }

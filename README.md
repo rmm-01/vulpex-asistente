@@ -26,6 +26,8 @@ La demo corre 100 % local con datos ficticios y sin API keys. Es un build sin fi
 - **Orbe flotante siempre encima**: anillo animado, color según la prioridad del aviso y badge de no leídos. Al pasar el mouse muestra un globo con el último aviso; al hacer clic abre el chat.
 - **Notificaciones**: globo nativo + notificación de Windows cuando la ventana no está enfocada.
 - **Atajos globales**: `Ctrl+Alt+Espacio` muestra u oculta la ventana.
+- **Modo orbe**: al ocultar o minimizar el chat aparece el zorro azul flotante con badge, globo de avisos y clic para volver a abrir el asistente.
+- **Voz**: dictado por micrófono (Web Speech API) y lectura en voz alta opcional de las respuestas.
 - **Preferencias persistentes**: recuerda el modo de ventana y la opción de inicio automático.
 - **Seguridad**: `contextIsolation`, `sandbox`, preload acotado, CSP estricta, sin contenido remoto, navegación bloqueada y validación de remitentes IPC.
 - **Tests** con `node:test`: motor de demo, servidor HTTP/SSE, notificaciones, preferencias y geometría de ventanas.
@@ -98,7 +100,7 @@ Flujo de una pregunta:
 
 ## Lo que queda fuera
 
-- Auto-actualización, firma de código, voz, adjuntos y persistencia del historial de conversaciones.
+- Auto-actualización, firma de código, adjuntos y persistencia del historial de conversaciones.
 - El orbe tiene posición fija en la esquina inferior derecha (no se arrastra todavía).
 
 ## Licencia

@@ -9,9 +9,91 @@
   const botonEnviar = $('#enviar');
   const toast = $('#toast');
   const plantillaLogo = $('#plantilla-logo');
+  const botonVoz = $('#btn-voz');
+  const botonLeer = $('#btn-leer');
+  const ReconocimientoVoz = window.SpeechRecognition || window.webkitSpeechRecognition;
 
   let enviando = false;
   let temporizadorToast = null;
+  let reconocimiento = null;
+  let dictando = false;
+  let textoDictado = null;
+  let leerRespuestas = localStorage.getItem('vulpex_leer') !== '0';
+
+  function actualizarBotonLeer() {
+    botonLeer.classList.toggle('activo', leerRespuestas);
+    botonLeer.textContent = leerRespuestas ? 'Leer: sí' : 'Leer: no';
+    botonLeer.title = leerRespuestas ? 'Desactivar lectura en voz alta' : 'Activar lectura en voz alta';
+    if (!leerRespuestas) window.speechSynthesis?.cancel();
+  }
+
+  function hablar(texto) {
+    if (!leerRespuestas || !window.speechSynthesis || !texto?.trim()) return;
+    window.speechSynthesis.cancel();
+    const frase = new SpeechSynthesisUtterance(texto.trim());
+    frase.lang = 'es-PE';
+    frase.rate = 1.05;
+    window.speechSynthesis.speak(frase);
+  }
+
+  function configurarVoz() {
+    actualizarBotonLeer();
+    botonLeer.addEventListener('click', () => {
+      leerRespuestas = !leerRespuestas;
+      localStorage.setItem('vulpex_leer', leerRespuestas ? '1' : '0');
+      actualizarBotonLeer();
+    });
+    if (!ReconocimientoVoz) {
+      botonVoz.disabled = true;
+      botonVoz.title = 'El dictado por voz no está disponible en este entorno';
+      return;
+    }
+    botonVoz.addEventListener('click', () => {
+      if (dictando) {
+        reconocimiento?.stop();
+        return;
+      }
+      window.speechSynthesis?.cancel();
+      reconocimiento = new ReconocimientoVoz();
+      reconocimiento.lang = 'es-PE';
+      reconocimiento.interimResults = true;
+      reconocimiento.continuous = false;
+      textoDictado = null;
+      dictando = true;
+      botonVoz.classList.add('activo');
+      botonVoz.textContent = 'Escuchando';
+      let parcial = '';
+      reconocimiento.onresult = (evento) => {
+        parcial = '';
+        for (let i = evento.resultIndex; i < evento.results.length; i += 1) {
+          parcial += evento.results[i][0].transcript;
+          if (evento.results[i].isFinal) textoDictado = parcial.trim();
+        }
+        entrada.value = parcial.trim();
+        ajustarAltura();
+      };
+      reconocimiento.onerror = () => avisar('No se pudo usar el micrófono.');
+      reconocimiento.onend = () => {
+        dictando = false;
+        botonVoz.classList.remove('activo');
+        botonVoz.textContent = 'Voz';
+        const final = (textoDictado || entrada.value || '').trim();
+        textoDictado = null;
+        if (final) {
+          entrada.value = final;
+          ajustarAltura();
+          enviar(final);
+        }
+      };
+      try {
+        reconocimiento.start();
+      } catch {
+        dictando = false;
+        botonVoz.classList.remove('activo');
+        botonVoz.textContent = 'Voz';
+      }
+    });
+  }
 
   function avisar(texto) {
     toast.textContent = texto;
@@ -211,6 +293,7 @@
   async function enviar(textoCrudo) {
     const texto = String(textoCrudo || '').trim();
     if (!texto || enviando) return;
+    window.speechSynthesis?.cancel();
     enviando = true;
     botonEnviar.disabled = true;
     bienvenida.classList.add('oculto');
@@ -241,6 +324,7 @@
         }
       }
       if (restante.trim()) procesarEvento(restante, burbuja);
+      hablar(burbuja.texto.textContent);
     } catch {
       burbuja.texto.textContent = 'No pude conectar con el motor de demostración local. Vuelve a intentarlo.';
     } finally {
@@ -257,12 +341,15 @@
 
   function reiniciarConversacion() {
     if (enviando) return;
+    window.speechSynthesis?.cancel();
     mensajes.querySelectorAll('.mensaje').forEach((nodo) => nodo.remove());
     bienvenida.classList.remove('oculto');
     entrada.value = '';
     ajustarAltura();
     entrada.focus();
   }
+
+  configurarVoz();
 
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();

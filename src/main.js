@@ -83,9 +83,10 @@ async function iniciar() {
   screen.on('display-removed', posicionarFlotantes);
   screen.on('display-metrics-changed', posicionarFlotantes);
 
-  if (!inicioOculto) {
-    ventanaChat.once('ready-to-show', () => mostrarChat());
-  }
+  ventanaChat.once('ready-to-show', () => {
+    if (inicioOculto) mostrarOrbe();
+    else mostrarChat();
+  });
 }
 
 function aplicarmodoInicial() {
@@ -121,9 +122,12 @@ function crearVentanaChat() {
   ventanaChat.on('close', (evento) => {
     if (!cerrando) {
       evento.preventDefault();
-      ventanaChat.hide();
+      ocultarChat();
     }
   });
+  ventanaChat.on('hide', () => mostrarOrbe());
+  ventanaChat.on('minimize', () => ocultarChat());
+  ventanaChat.on('show', () => ocultarOrbe());
 }
 
 function crearVentanaOrbe() {
@@ -152,11 +156,14 @@ function crearVentanaOrbe() {
   });
 
   ventanaOrbe.setAlwaysOnTop(true, 'floating');
+  ventanaOrbe.setIgnoreMouseEvents(false);
   asegurarNavegacionLocal(ventanaOrbe);
+  const mostrarCuandoCargue = () => {
+    if (!ventanaChat || ventanaChat.isDestroyed() || !ventanaChat.isVisible()) mostrarOrbe();
+  };
+  ventanaOrbe.once('ready-to-show', mostrarCuandoCargue);
+  ventanaOrbe.webContents.once('did-finish-load', mostrarCuandoCargue);
   ventanaOrbe.loadURL(`${urlServidor}/orbe.html?vista=orbe`);
-  ventanaOrbe.once('ready-to-show', () => {
-    if (ventanaOrbe && !ventanaOrbe.isDestroyed()) ventanaOrbe.showInactive();
-  });
 }
 
 function crearVentanaGlobo() {
@@ -211,6 +218,7 @@ function actualizarMenuBandeja() {
     { label: `${config.APP_NOMBRE} ${config.APP_VERSION}`, enabled: false },
     { type: 'separator' },
     { label: 'Abrir asistente', click: () => mostrarChat() },
+    { label: 'Mostrar orbe', click: () => ocultarChat() },
     {
       label: 'Nueva conversación',
       click: () => {
@@ -268,9 +276,25 @@ function aplicarModo(modo, avisarRenderer = true) {
   actualizarMenuBandeja();
 }
 
+function mostrarOrbe() {
+  if (!ventanaOrbe || ventanaOrbe.isDestroyed()) return;
+  ventanaOrbe.showInactive();
+}
+
+function ocultarOrbe() {
+  if (ventanaOrbe && !ventanaOrbe.isDestroyed() && ventanaOrbe.isVisible()) ventanaOrbe.hide();
+}
+
+function ocultarChat() {
+  if (!ventanaChat || ventanaChat.isDestroyed()) return;
+  if (ventanaChat.isVisible()) ventanaChat.hide();
+  mostrarOrbe();
+}
+
 function mostrarChat() {
   if (!ventanaChat || ventanaChat.isDestroyed()) return;
   if (ventanaChat.isMinimized()) ventanaChat.restore();
+  ocultarOrbe();
   ventanaChat.show();
   ventanaChat.focus();
   marcarLeidas();
@@ -348,7 +372,7 @@ function ocultarGlobo() {
 function registrarAtajos() {
   globalShortcut.register(config.ATAJO_MOSTRAR, () => {
     if (ventanaChat && !ventanaChat.isDestroyed() && ventanaChat.isVisible()) {
-      ventanaChat.hide();
+      ocultarChat();
     } else {
       mostrarChat();
     }
@@ -373,7 +397,7 @@ function registrarIpc() {
 
   ipcMain.on('ventana:ocultar', (evento) => {
     if (!esRemitenteValido(evento)) return;
-    ventanaChat?.hide();
+    ocultarChat();
   });
 
   ipcMain.on('ventana:alternar', (evento) => {
