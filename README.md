@@ -8,6 +8,15 @@ Proyecto de portafolio: código y datos ficticios, creado desde cero con una mar
 
 ![Arquitectura](docs/arquitectura.svg)
 
+## Descargar demo para Windows
+
+[Última release](https://github.com/rmm-01/vulpex-asistente/releases/latest)
+
+- **`Vulpex Asistente 1.0.0.exe`**: versión portable, no requiere instalación.
+- **`Vulpex Asistente Setup 1.0.0.exe`**: instalador NSIS para Windows x64.
+
+La demo corre 100 % local con datos ficticios y sin API keys. Es un build sin firma de código, así que Windows SmartScreen puede mostrar un aviso: entra en **Más información → Ejecutar de todas formas**. Incluye `SHA256SUMS.txt`.
+
 ## Qué incluye
 
 - **Chat con streaming SSE**: respuestas por partes, indicador de herramienta ejecutada, tablas dinámicas y tarjetas de propuesta con Aprobar / Rechazar.
