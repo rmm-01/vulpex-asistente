@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" width="1040" height="470" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#111a33"/>
+    </linearGradient>
+    <linearGradient id="acento" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b8cff"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f93c2"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="470" rx="18" fill="url(#fondo)"/>
+  <text x="34" y="46" fill="#eef3ff" font-size="22" font-weight="700">Nexo Asistente · arquitectura</text>
+  <text x="34" y="70" fill="#93a4c8" font-size="13">Electron + servidor local de demostración · sin servicios externos</text>
+
+  <rect x="34" y="105" width="228" height="120" rx="14" fill="#17203a" stroke="#5b8cff" stroke-opacity=".55"/>
+  <text x="52" y="135" fill="#eef3ff" font-size="15" font-weight="700">Renderer · chat</text>
+  <text x="52" y="158" fill="#aebce0" font-size="12">HTML + CSS + JS</text>
+  <text x="52" y="178" fill="#93a4c8" font-size="11.5">Streaming SSE · tablas</text>
+  <text x="52" y="196" fill="#93a4c8" font-size="11.5">tarjetas de propuesta</text>
+
+  <rect x="34" y="270" width="228" height="120" rx="14" fill="#17203a" stroke="#8b5cf6" stroke-opacity=".55"/>
+  <text x="52" y="300" fill="#eef3ff" font-size="15" font-weight="700">Renderer · orbe</text>
+  <text x="52" y="323" fill="#aebce0" font-size="12">Orbe + globo flotante</text>
+  <text x="52" y="343" fill="#93a4c8" font-size="11.5">badge · color por prioridad</text>
+  <text x="52" y="361" fill="#93a4c8" font-size="11.5">hover · clic para abrir</text>
+
+  <rect x="330" y="170" width="190" height="150" rx="14" fill="#121b35" stroke="#4b5f93"/>
+  <text x="348" y="200" fill="#eef3ff" font-size="15" font-weight="700">Preload seguro</text>
+  <text x="348" y="224" fill="#aebce0" font-size="12">contextBridge</text>
+  <text x="348" y="244" fill="#93a4c8" font-size="11.5">API acotada:</text>
+  <text x="348" y="261" fill="#93a4c8" font-size="11.5">info · ocultar · tamaño</text>
+  <text x="348" y="278" fill="#93a4c8" font-size="11.5">notificar · estado orbe</text>
+
+  <rect x="590" y="105" width="416" height="120" rx="14" fill="#17203a" stroke="#5b8cff" stroke-opacity=".55"/>
+  <text x="608" y="135" fill="#eef3ff" font-size="15" font-weight="700">Proceso principal Electron</text>
+  <text x="608" y="159" fill="#aebce0" font-size="12">Ventanas compacta/expandida · bandeja</text>
+  <text x="608" y="178" fill="#93a4c8" font-size="11.5">orbe · globo · notificaciones nativas</text>
+  <text x="608" y="197" fill="#93a4c8" font-size="11.5">atajo global · preferencias · IPC validado</text>
+
+  <rect x="590" y="270" width="416" height="120" rx="14" fill="#17203a" stroke="#34d399" stroke-opacity=".5"/>
+  <text x="608" y="300" fill="#eef3ff" font-size="15" font-weight="700">Servidor local · demo</text>
+  <text x="608" y="323" fill="#aebce0" font-size="12">127.0.0.1 · puerto efímero</text>
+  <text x="608" y="343" fill="#93a4c8" font-size="11.5">GET estáticos · POST /api/mensaje (SSE)</text>
+  <text x="608" y="361" fill="#93a4c8" font-size="11.5">POST /api/propuestas/:id/decidir</text>
+
+  <rect x="590" y="412" width="416" height="36" rx="10" fill="#0f1830" stroke="#2b3860"/>
+  <text x="608" y="435" fill="#93a4c8" font-size="12">demo/asistente-demo.js · intenciones + datos ficticios</text>
+
+  <line x1="262" y1="165" x2="330" y2="225" stroke="#7f93c2" stroke-width="1.6" marker-end="url(#flecha)"/>
+  <line x1="520" y1="225" x2="590" y2="165" stroke="#7f93c2" stroke-width="1.6" marker-end="url(#flecha)"/>
+  <line x1="262" y1="330" x2="330" y2="275" stroke="#7f93c2" stroke-width="1.6" marker-end="url(#flecha)"/>
+  <line x1="520" y1="275" x2="590" y2="330" stroke="#34d399" stroke-width="1.6" marker-end="url(#flecha)"/>
+  <line x1="262" y1="185" x2="590" y2="185" stroke="#5b8cff" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#flecha)"/>
+  <line x1="798" y1="390" x2="798" y2="412" stroke="#34d399" stroke-width="1.6" marker-end="url(#flecha)"/>
+  <text x="276" y="176" fill="#7f93c2" font-size="11">HTTP local + SSE</text>
+</svg>

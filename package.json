@@ -1,0 +1,41 @@
+{
+  "name": "nexo-asistente-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Asistente de escritorio para Windows: chat, bandeja, orbe flotante, globo de avisos y modo demostracion local.",
+  "author": "Proyecto de portafolio",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:oculto": "electron . --oculto",
+    "demo": "node demo/servidor.js",
+    "test": "node --test",
+    "iconos": "node scripts/generar-iconos.js",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.nexo.asistente",
+    "productName": "Nexo Asistente",
+    "files": [
+      "src/**/*",
+      "demo/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}

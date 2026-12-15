@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexo Asistente</title>
+  <link rel="stylesheet" href="/chat.css">
+</head>
+<body data-modo="compacto">
+  <div class="app">
+    <aside class="sidebar" aria-label="Panel lateral">
+      <div class="marca">
+        <span class="logo-caja"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="4" opacity=".3"/><path d="M32 7a25 25 0 0 1 21.6 12.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="8" fill="currentColor"/><circle cx="51" cy="18" r="3.5" fill="currentColor"/></svg></span>
+        <div>
+          <strong>Nexo</strong>
+          <span>Asistente de escritorio</span>
+        </div>
+      </div>
+
+      <button id="btn-nuevo" class="btn-primario" type="button">
+        <span aria-hidden="true">+</span> Nueva conversación
+      </button>
+
+      <p class="seccion">Preguntas de ejemplo</p>
+      <div class="lista-sugerencias">
+        <button class="btn-sugerencia" type="button" data-consulta="¿Cuánto vendimos este mes?">Ventas del mes</button>
+        <button class="btn-sugerencia" type="button" data-consulta="¿Qué productos tienen stock crítico?">Stock crítico</button>
+        <button class="btn-sugerencia" type="button" data-consulta="¿Qué equipos están en taller?">Equipos en taller</button>
+        <button class="btn-sugerencia" type="button" data-consulta="Genera una propuesta para reponer stock">Proponer reposición</button>
+      </div>
+
+      <p class="seccion">Funciones nativas</p>
+      <button id="btn-aviso" class="btn-secundario" type="button">Probar aviso en el orbe</button>
+      <p class="ayuda-nativa">Atajo global <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espacio</kbd> para mostrar u ocultar la ventana.</p>
+
+      <div class="pie-sidebar">
+        <span class="punto-estado"></span>
+        <span id="info-version">Demo local</span>
+      </div>
+    </aside>
+
+    <main class="principal">
+      <header class="cabecera">
+        <div class="titulo-cabecera">
+          <span class="logo-mini solo-compacto"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="4" opacity=".3"/><path d="M32 7a25 25 0 0 1 21.6 12.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="8" fill="currentColor"/><circle cx="51" cy="18" r="3.5" fill="currentColor"/></svg></span>
+          <span class="punto-estado"></span>
+          <span>Nexo · Demo local</span>
+        </div>
+        <div class="controles">
+          <button id="btn-nuevo-compacto" class="btn-icono solo-compacto" type="button" title="Nueva conversación" aria-label="Nueva conversación">+</button>
+          <button id="btn-tamano" class="btn-icono" type="button" title="Ampliar ventana" aria-label="Ampliar ventana">⤢</button>
+          <button id="btn-ocultar" class="btn-icono" type="button" title="Ocultar en la bandeja" aria-label="Ocultar en la bandeja">−</button>
+        </div>
+      </header>
+
+      <section id="mensajes" class="mensajes" aria-live="polite">
+        <div id="bienvenida" class="bienvenida">
+          <span class="logo-grande"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="4" opacity=".3"/><path d="M32 7a25 25 0 0 1 21.6 12.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="8" fill="currentColor"/><circle cx="51" cy="18" r="3.5" fill="currentColor"/></svg></span>
+          <h1>¿En qué te ayudo hoy?</h1>
+          <p>Consulta ventas, stock o equipos y prueba el flujo de propuestas. Todo corre con un motor de demostración local.</p>
+          <div class="chips">
+            <button class="chip" type="button" data-consulta="¿Cuánto vendimos este mes?">Ventas del mes</button>
+            <button class="chip" type="button" data-consulta="¿Qué productos tienen stock crítico?">Stock crítico</button>
+            <button class="chip" type="button" data-consulta="¿Qué equipos están en taller?">Equipos en taller</button>
+            <button class="chip" type="button" data-consulta="Genera una propuesta para reponer stock">Proponer reposición</button>
+          </div>
+        </div>
+      </section>
+
+      <form id="formulario" class="formulario">
+        <label class="sr-only" for="entrada">Escribe tu pregunta</label>
+        <textarea id="entrada" rows="1" maxlength="2000" placeholder="Pregunta algo sobre ventas, stock o equipos…" autocomplete="off"></textarea>
+        <button id="enviar" class="btn-enviar" type="submit" aria-label="Enviar" title="Enviar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-5.5 16-3.2-6.3L4 12z" fill="currentColor"/></svg>
+        </button>
+      </form>
+      <p class="nota-pie">Motor de demostración local · datos ficticios · sin API externa</p>
+    </main>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+  </div>
+
+  <template id="plantilla-logo">
+    <span class="avatar-asistente"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="4" opacity=".3"/><path d="M32 7a25 25 0 0 1 21.6 12.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="8" fill="currentColor"/><circle cx="51" cy="18" r="3.5" fill="currentColor"/></svg></span>
+  </template>
+  <script src="/chat.js"></script>
+</body>
+</html>
