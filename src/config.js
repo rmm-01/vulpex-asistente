@@ -3,8 +3,8 @@
 const paquete = require('../package.json');
 
 module.exports = {
-  APP_NOMBRE: 'Nexo Asistente',
-  APP_ID: 'com.nexo.asistente',
+  APP_NOMBRE: 'Vulpex Asistente',
+  APP_ID: 'com.vulpex.asistente',
   APP_VERSION: paquete.version,
   COLOR_ACENTO: '#5b8cff',
   ORBE: { ancho: 84, alto: 84, margen: 20 },

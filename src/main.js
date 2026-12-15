@@ -40,7 +40,7 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   app.on('second-instance', () => mostrarChat());
   app.whenReady().then(iniciar).catch((error) => {
-    console.error('No se pudo iniciar Nexo Asistente:', error);
+    console.error('No se pudo iniciar Vulpex Asistente:', error);
     app.quit();
   });
 }

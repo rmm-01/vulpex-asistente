@@ -174,12 +174,12 @@ async function iniciarServidor({ puerto = 0, host = '127.0.0.1', demora = 220 } 
     const ruta = url.pathname;
     try {
       if (req.method === 'GET' && ruta === '/api/salud') {
-        return enviarJson(res, 200, { ok: true, modo: 'demo', nombre: 'Nexo Asistente' });
+        return enviarJson(res, 200, { ok: true, modo: 'demo', nombre: 'Vulpex Asistente' });
       }
       if (req.method === 'GET' && ruta === '/api/acceso') {
         return enviarJson(res, 200, {
           usuario: { nombre: 'Visitante', rol: 'demo' },
-          asistente: { nombre: 'Nexo', modo: 'demo' },
+          asistente: { nombre: 'Vulpex', modo: 'demo' },
         });
       }
       if (req.method === 'POST' && ruta === '/api/mensaje') {
@@ -214,10 +214,10 @@ async function iniciarServidor({ puerto = 0, host = '127.0.0.1', demora = 220 } 
 }
 
 if (require.main === module) {
-  const puerto = Number(process.env.NEXO_PUERTO || 4173);
-  iniciarServidor({ puerto, demora: Number(process.env.NEXO_DEMORA_MS || 220) })
+  const puerto = Number(process.env.VULPEX_PUERTO || 4173);
+  iniciarServidor({ puerto, demora: Number(process.env.VULPEX_DEMORA_MS || 220) })
     .then(({ url }) => {
-      console.log(`Nexo Asistente (demo local) en ${url}`);
+      console.log(`Vulpex Asistente (demo local) en ${url}`);
       console.log('Abre esa direccion en el navegador o ejecuta "npm start" para la app de escritorio.');
     })
     .catch((error) => {

@@ -13,7 +13,7 @@
     </marker>
   </defs>
   <rect width="1040" height="470" rx="18" fill="url(#fondo)"/>
-  <text x="34" y="46" fill="#eef3ff" font-size="22" font-weight="700">Nexo Asistente · arquitectura</text>
+  <text x="34" y="46" fill="#eef3ff" font-size="22" font-weight="700">Vulpex Asistente · arquitectura</text>
   <text x="34" y="70" fill="#93a4c8" font-size="13">Electron + servidor local de demostración · sin servicios externos</text>
 
   <rect x="34" y="105" width="228" height="120" rx="14" fill="#17203a" stroke="#5b8cff" stroke-opacity=".55"/>

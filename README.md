@@ -1,4 +1,4 @@
-# Nexo Asistente · escritorio
+# Vulpex Asistente · escritorio
 
 Asistente de escritorio para Windows hecho con **Electron**, con una interfaz de chat, bandeja del sistema, orbe flotante con avisos, globo de notificaciones, atajos globales y un **motor de demostración local** que no necesita API keys ni datos externos.
 
@@ -59,8 +59,8 @@ Genera el instalador NSIS en `dist/`. El certificado de firma de código no est�
 
 ```
 src/main.js            Proceso principal Electron: ventanas, bandeja, orbe, globo, atajos, IPC
-src/preload.js         Puente seguro del chat (API acotada expuesta como window.nexo)
-src/orbe-preload.js    Puente seguro del orbe y del globo (window.nexoOrbe)
+src/preload.js         Puente seguro del chat (API acotada expuesta como window.vulpex)
+src/orbe-preload.js    Puente seguro del orbe y del globo (window.vulpexOrbe)
 src/notificaciones.js  Estado de avisos, prioridad, color y badge (lógica pura)
 src/preferencias.js    Persistencia validada de preferencias
 src/ventana-logica.js  Cálculo de posiciones y tamaños de ventanas (lógica pura)

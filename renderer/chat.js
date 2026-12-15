@@ -288,7 +288,7 @@
       return;
     }
     if (evento.target.closest('#btn-aviso')) {
-      window.nexo?.notificar({
+      window.vulpex?.notificar({
         tipo: 'alerta',
         titulo: 'Documento por vencer',
         texto: 'La orden de compra OC-2045 vence en 2 días.',
@@ -297,11 +297,11 @@
       return;
     }
     if (evento.target.closest('#btn-ocultar')) {
-      window.nexo?.ocultar();
+      window.vulpex?.ocultar();
       return;
     }
     if (evento.target.closest('#btn-tamano')) {
-      window.nexo?.alternarTamano();
+      window.vulpex?.alternarTamano();
     }
   });
 
@@ -316,13 +316,13 @@
     if (nuevoCompacto) nuevoCompacto.hidden = esExpandido;
   }
 
-  window.nexo?.alCambiarModo(aplicarModo);
-  window.nexo?.alNuevoChat(reiniciarConversacion);
+  window.vulpex?.alCambiarModo(aplicarModo);
+  window.vulpex?.alNuevoChat(reiniciarConversacion);
 
   (async () => {
-    if (window.nexo) {
+    if (window.vulpex) {
       try {
-        const info = await window.nexo.info();
+        const info = await window.vulpex.info();
         aplicarModo(info.modo);
         $('#info-version').textContent = `${info.nombre} v${info.version} · demo local`;
       } catch {

@@ -17,7 +17,7 @@ test('normaliza valores inválidos', () => {
 });
 
 test('guarda y lee preferencias, y tolera un archivo corrupto', () => {
-  const carpeta = fs.mkdtempSync(path.join(os.tmpdir(), 'nexo-prefs-'));
+  const carpeta = fs.mkdtempSync(path.join(os.tmpdir(), 'vulpex-prefs-'));
   const ruta = path.join(carpeta, 'preferencias.json');
   try {
     guardarPreferencias(ruta, { modo: 'expandido', inicioAuto: true });

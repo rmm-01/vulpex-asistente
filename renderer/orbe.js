@@ -5,7 +5,7 @@
   const vista = parametros.get('vista') === 'globo' ? 'globo' : 'orbe';
   document.body.dataset.vista = vista;
 
-  const bridge = window.nexoOrbe;
+  const bridge = window.vulpexOrbe;
   const vistaOrbe = document.getElementById('vista-orbe');
   const vistaGlobo = document.getElementById('vista-globo');
 
@@ -23,7 +23,7 @@
       badge.textContent = cantidad > 99 ? '99+' : String(cantidad);
       orbe.title = cantidad > 0
         ? `${resumen.ultima?.titulo || 'Avisos'} · ${cantidad} sin leer`
-        : 'Abrir Nexo Asistente';
+        : 'Abrir Vulpex Asistente';
     };
 
     orbe.addEventListener('click', () => bridge?.abrir());
@@ -41,7 +41,7 @@
 
     bridge?.alAviso((aviso) => {
       if (!aviso) return;
-      titulo.textContent = aviso.titulo || 'Nexo Asistente';
+      titulo.textContent = aviso.titulo || 'Vulpex Asistente';
       texto.textContent = aviso.texto || '';
       const colores = { alerta: '#ff5b6e', propuesta: '#f5a524', info: '#46c7ff' };
       barra.style.background = colores[aviso.tipo] || '#5b8cff';

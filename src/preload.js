@@ -8,7 +8,7 @@ function escuchar(canal, callback) {
   return () => ipcRenderer.removeListener(canal, manejador);
 }
 
-contextBridge.exposeInMainWorld('nexo', {
+contextBridge.exposeInMainWorld('vulpex', {
   info: () => ipcRenderer.invoke('app:info'),
   ocultar: () => ipcRenderer.send('ventana:ocultar'),
   alternarTamano: () => ipcRenderer.send('ventana:alternar'),

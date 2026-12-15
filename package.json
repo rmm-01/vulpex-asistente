@@ -1,5 +1,5 @@
 {
-  "name": "nexo-asistente-desktop",
+  "name": "vulpex-asistente-desktop",
   "version": "1.0.0",
   "private": true,
   "description": "Asistente de escritorio para Windows: chat, bandeja, orbe flotante, globo de avisos y modo demostracion local.",
@@ -19,8 +19,8 @@
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "com.nexo.asistente",
-    "productName": "Nexo Asistente",
+    "appId": "com.vulpex.asistente",
+    "productName": "Vulpex Asistente",
     "files": [
       "src/**/*",
       "demo/**/*",

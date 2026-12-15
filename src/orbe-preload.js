@@ -8,7 +8,7 @@ function escuchar(canal, callback) {
   return () => ipcRenderer.removeListener(canal, manejador);
 }
 
-contextBridge.exposeInMainWorld('nexoOrbe', {
+contextBridge.exposeInMainWorld('vulpexOrbe', {
   abrir: () => ipcRenderer.send('orbe:abrir'),
   hover: (activo) => ipcRenderer.send('orbe:hover', Boolean(activo)),
   estado: () => ipcRenderer.invoke('orbe:estado'),
