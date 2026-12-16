@@ -1,0 +1,54 @@
+name: Demo web (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar sitio estático
+        run: |
+          mkdir -p pages-site
+          cp renderer/chat.css pages-site/chat.css
+          cp renderer/chat.js pages-site/chat.js
+          cp renderer/demo-estatico.js pages-site/demo-estatico.js
+          cp assets/icon.png pages-site/icon.png
+          cp renderer/chat.html pages-site/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('pages-site/index.html')
+          s = p.read_text(encoding='utf-8')
+          s = s.replace('href="/chat.css"', 'href="chat.css"')
+          s = s.replace(
+              '<script src="/chat.js"></script>',
+              '<link rel="icon" href="icon.png"><script src="demo-estatico.js"></script><script src="chat.js"></script>',
+          )
+          p.write_text(s, encoding='utf-8')
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
