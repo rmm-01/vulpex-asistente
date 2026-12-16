@@ -4,6 +4,7 @@ Asistente de escritorio para Windows hecho con **Electron**, con una interfaz de
 
 Proyecto de portafolio: código y datos ficticios, creado desde cero con una marca genérica.
 
+[![CI](https://github.com/rmm-01/vulpex-asistente/actions/workflows/ci.yml/badge.svg)](https://github.com/rmm-01/vulpex-asistente/actions/workflows/ci.yml)
 [![Demo web](https://img.shields.io/badge/demo%20web-GitHub%20Pages-2F80ED?style=flat-square&logo=githubpages&logoColor=white)](https://rmm-01.github.io/vulpex-asistente/)
 
 ## Probar ahora
