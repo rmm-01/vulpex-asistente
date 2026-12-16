@@ -4,7 +4,15 @@ Asistente de escritorio para Windows hecho con **Electron**, con una interfaz de
 
 Proyecto de portafolio: código y datos ficticios, creado desde cero con una marca genérica.
 
+## Probar ahora
+
+- **Windows**: descarga [`Vulpex.Asistente.1.1.0.exe`](https://github.com/rmm-01/vulpex-asistente/releases/latest/download/Vulpex.Asistente.1.1.0.exe) (portable) o [`Vulpex.Asistente.Setup.1.1.0.exe`](https://github.com/rmm-01/vulpex-asistente/releases/latest/download/Vulpex.Asistente.Setup.1.1.0.exe) (instalador NSIS). Si SmartScreen avisa, entra en **Más información → Ejecutar de todas formas** (build sin firma de código).
+- **En el navegador**: `npm install && npm run demo` y abre `http://127.0.0.1:4173`.
+- **Desde código**: `npm install && npm start` (Electron); `npm test` corre las pruebas.
+
 ![Recorrido por el asistente: ventas, propuesta de reposición y aprobación](docs/demo.gif)
+
+![Chat del asistente con ventas del mes y tabla](docs/captura-chat.png)
 
 ![Arquitectura](docs/arquitectura.svg)
 
